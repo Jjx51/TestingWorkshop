@@ -1,5 +1,7 @@
 # 🧪 Android Testing Workshop
 
+![Android Testing Workshop Banner](assets/banner.png)
+
 Bienvenido al repositorio oficial del **Android Testing Workshop**, un taller práctico diseñado especialmente para desarrolladores de Android con **cero conocimiento previo en pruebas (unit testing)** que desean aprender a probar sus aplicaciones de manera profesional, mantenible y escalable.
 
 ---
