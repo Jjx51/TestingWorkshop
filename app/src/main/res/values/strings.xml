@@ -5,14 +5,17 @@
     <!-- Onboarding Page 1 -->
     <string name="onboarding_title_1">Aprende Unit Testing en Android</string>
     <string name="onboarding_body_1">Domina las mejores prácticas para escribir pruebas unitarias limpias, rápidas y mantenibles.</string>
+    <string name="onboarding_cd_image_1">Ilustración sobre desarrollo de pruebas unitarias en Android</string>
 
     <!-- Onboarding Page 2 -->
     <string name="onboarding_title_2">Aprende con Google Truth</string>
     <string name="onboarding_body_2">Escribe aserciones más legibles y descriptivas utilizando las poderosas librerías del ecosistema de Android.</string>
+    <string name="onboarding_cd_image_2">Ilustración sobre aserciones con la librería Google Truth</string>
 
     <!-- Onboarding Page 3 -->
     <string name="onboarding_title_3">Arquitectura MVI &amp; ViewStateMapper</string>
     <string name="onboarding_body_3">Aísla la lógica de presentación para testearla fácilmente sin depender del framework de Android.</string>
+    <string name="onboarding_cd_image_3">Ilustración sobre Arquitectura MVI y el patrón ViewStateMapper</string>
 
     <!-- Onboarding Actions -->
     <string name="onboarding_btn_next">Siguiente</string>
