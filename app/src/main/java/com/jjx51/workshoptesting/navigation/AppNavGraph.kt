@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.jjx51.workshoptesting.home.ui.HomeScreen
 import com.jjx51.workshoptesting.onboarding.ui.OnboardingScreen
+import com.jjx51.workshoptesting.splash.ui.SplashScreen
 
 @Composable
 fun AppNavGraph(
@@ -16,23 +17,34 @@ fun AppNavGraph(
 ) {
     NavHost(
         navController = navController,
-        startDestination = OnboardingRoute,
+        startDestination = SplashRoute,
         modifier = modifier
     ) {
-        composable<OnboardingRoute> {
-            OnboardingScreen(
-                onOnboardingFinished = {
+        composable<SplashRoute> {
+            SplashScreen(
+                onNavigateToOnboarding = {
+                    navController.navigate(OnboardingRoute) {
+                        popUpTo<SplashRoute> { inclusive = true }
+                    }
+                },
+                onNavigateToHome = {
                     navController.navigate(HomeRoute) {
-                        popUpTo<OnboardingRoute> {
-                            inclusive = true
-                        }
+                        popUpTo<SplashRoute> { inclusive = true }
                     }
                 }
             )
         }
 
-        composable<HomeRoute> {
-            HomeScreen()
+        composable<OnboardingRoute> {
+            OnboardingScreen(
+                onOnboardingFinished = {
+                    navController.navigate(HomeRoute) {
+                        popUpTo<OnboardingRoute> { inclusive = true }
+                    }
+                }
+            )
         }
+
+        composable<HomeRoute> { HomeScreen() }
     }
 }
