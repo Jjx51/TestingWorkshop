@@ -2,7 +2,7 @@ package com.jjx51.workshoptesting.onboarding.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jjx51.workshoptesting.domain.usecase.SaveOnboardingCompletedUseCase
+import com.jjx51.workshoptesting.core.data.repository.UserPreferencesRepository
 import com.jjx51.workshoptesting.onboarding.ui.mapper.OnboardingViewStateMapper
 import com.jjx51.workshoptesting.onboarding.ui.models.OnboardingIntent
 import com.jjx51.workshoptesting.onboarding.ui.models.OnboardingViewState
@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class OnboardingViewModel(
-    private val saveOnboardingCompletedUseCase: SaveOnboardingCompletedUseCase
+    private val userPreferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
 
     private val mapper = OnboardingViewStateMapper
@@ -31,7 +31,7 @@ class OnboardingViewModel(
         val currentState = _uiState.value
         if (currentState.isLastPage) {
             viewModelScope.launch {
-                saveOnboardingCompletedUseCase()
+                userPreferencesRepository.setOnboardingCompleted(true)
                 _uiState.update { mapper.map(currentPageIndex = currentState.currentPageIndex, isFinished = true) }
             }
         } else {
