@@ -69,6 +69,8 @@ dependencies {
     // Unit Testing
     testImplementation(libs.junit)
     testImplementation(libs.google.truth)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
 
     // UI Tooling for Debug
     debugImplementation(libs.androidx.ui.tooling)
